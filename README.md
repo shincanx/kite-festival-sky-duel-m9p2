@@ -1,8 +1,9 @@
 # Kite Festival — Grandma's Sky Duel
 
-![make.fun](https://make.fun/badge/best-card-game-20261218-0000.svg)
-![rank](https://make.fun/badge/best-card-game-20261218-0000/shincanx/kite-festival-sky-duel-m9p2/rank.svg)
-![reward](https://make.fun/badge/best-card-game-20261218-0000/shincanx/kite-festival-sky-duel-m9p2/reward.svg)
+[![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/shincanx/kite-festival-sky-duel-m9p2/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/shincanx/kite-festival-sky-duel-m9p2/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+
 
 A trick-taking card game built for the make.fun bounty
 [Make the best card game](https://make.fun/c/best-card-game-20261218-0000).
