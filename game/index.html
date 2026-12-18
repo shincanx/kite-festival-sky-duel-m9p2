@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kite Festival — Grandma's Sky Duel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;background:#123}
+#stage{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#2b6cb0 0%,#63b3ed 34%,#bee3f8 62%,#fef3c7 82%,#fde68a 100%)}
+.sun{position:absolute;top:34px;left:56px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#fff7ae 0 34%,#fbd34d 55%,rgba(251,211,77,0) 72%)}
+.cloud{position:absolute;background:rgba(255,255,255,.92);border-radius:999px;filter:drop-shadow(0 6px 8px rgba(30,80,140,.18));animation:drift 26s ease-in-out infinite alternate}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
+.c1{top:86px;left:16%;width:170px;height:44px}.c1:before{width:76px;height:76px;top:-38px;left:26px}.c1:after{width:54px;height:54px;top:-24px;right:24px}
+.c2{top:170px;right:15%;width:210px;height:50px;animation-duration:34s}.c2:before{width:92px;height:92px;top:-46px;left:34px}.c2:after{width:60px;height:60px;top:-28px;right:30px}
+.c3{top:300px;left:4%;width:130px;height:36px;opacity:.8}.c3:before{width:58px;height:58px;top:-28px;left:20px}.c3:after{width:42px;height:42px;top:-18px;right:18px}
+@keyframes drift{from{transform:translateX(-16px)}to{transform:translateX(26px)}}
+.bunting{position:absolute;top:0;left:0;right:0;height:54px;pointer-events:none}
+.bunting i{position:absolute;top:8px;width:30px;height:38px;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;animation:sway 2.6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.hills{position:absolute;left:0;right:0;bottom:0;height:150px;background:radial-gradient(ellipse 60% 100% at 18% 115%,#2f855a 60%,transparent 61%),radial-gradient(ellipse 65% 110% at 82% 118%,#276749 60%,transparent 61%),linear-gradient(transparent 40%,#22543d)}
+.crowd{position:absolute;left:0;right:0;bottom:92px;height:44px;opacity:.32;background:radial-gradient(circle at 12px 30px,#1a365d 11px,transparent 12px),radial-gradient(circle at 44px 34px,#2a4365 12px,transparent 13px),radial-gradient(circle at 78px 28px,#1a365d 10px,transparent 11px);background-size:96px 44px}
+/* HUD */
+#hud{position:absolute;top:52px;left:0;right:0;display:flex;justify-content:center;gap:14px;z-index:30;pointer-events:none}
+.chip{background:rgba(15,45,80,.86);color:#fff;border:2px solid rgba(255,255,255,.65);border-radius:16px;padding:7px 16px;font-weight:800;font-size:19px;box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:center}
+.chip small{display:block;font-size:11px;letter-spacing:.14em;opacity:.85;font-weight:700}
+#trumpChip{background:#9c4221;font-size:23px}
+#tensionWrap{width:170px}
+#tensionBar{height:12px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:4px;overflow:hidden}
+#tensionFill{height:100%;width:70%;background:linear-gradient(90deg,#f6e05e,#dd6b20);border-radius:99px;transition:width .45s}
+/* altitude track */
+#track{position:absolute;right:18px;top:150px;width:92px;height:470px;z-index:25;background:rgba(15,45,80,.55);border:2px solid rgba(255,255,255,.7);border-radius:20px;color:#fff}
+#track h3{font-size:12px;text-align:center;letter-spacing:.1em;padding:8px 2px 2px}
+#track .rail{position:absolute;left:43px;top:44px;bottom:34px;width:6px;background:rgba(255,255,255,.45);border-radius:9px}
+#track .goal{position:absolute;top:36px;left:0;right:0;text-align:center;font-size:20px}
+.marker{position:absolute;width:44px;text-align:center;font-size:12px;font-weight:900;transition:bottom .8s cubic-bezier(.3,1.4,.5,1);text-shadow:0 2px 4px #000}
+.marker b{display:block;font-size:24px;line-height:1}
+#markYou{color:#90cdf4;left:1px}#markSari{color:#feb2b2;right:1px}
+/* kites */
+.kite{position:absolute;width:150px;height:190px;z-index:10;transition:bottom 1s cubic-bezier(.3,1.3,.5,1);animation:bob 3.2s ease-in-out infinite alternate;filter:drop-shadow(0 14px 14px rgba(20,60,110,.35))}
+@keyframes bob{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-16px)}}
+.kite .diamond{position:absolute;inset:0;clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%)}
+#kiteYou{left:17%}
+#kiteYou .diamond{background:conic-gradient(from 200deg at 50% 38%,#2b6cb0 0 25%,#63b3ed 25% 50%,#2c5282 50% 75%,#90cdf4 75% 100%)}
+#kiteSari{right:17%;animation-duration:2.7s}
+#kiteSari .diamond{background:conic-gradient(from 200deg at 50% 38%,#c53030 0 25%,#fc8181 25% 50%,#9b2c2c 50% 75%,#feb2b2 75% 100%)}
+.kite .face{position:absolute;top:40px;left:0;right:0;text-align:center;font-size:66px}
+.kite .tail{position:absolute;top:182px;left:50%;width:4px;height:110px;background:repeating-linear-gradient(#fff 0 8px,transparent 8px 16px);transform:translateX(-50%) rotate(4deg);transform-origin:top}
+.kite .tail i{position:absolute;left:-11px;width:26px;height:16px;clip-path:polygon(0 0,100% 0,50% 100%)}
+#strings{position:absolute;inset:0;z-index:5;pointer-events:none}
+/* characters */
+.person{position:absolute;bottom:128px;z-index:20;text-align:center;color:#fff;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+#youBox{left:26px}#sariBox{right:118px;bottom:560px}
+.person .name{background:rgba(15,45,80,.85);border-radius:99px;padding:3px 14px;font-size:16px;border:2px solid rgba(255,255,255,.6)}
+#sariFace{width:118px;height:118px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+#youFace{width:84px;height:84px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+/* opponent hand */
+#oppHand{position:absolute;top:118px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:22}
+.back{width:56px;height:80px;border-radius:10px;border:3px solid #fff;background:repeating-linear-gradient(45deg,#9b2c2c 0 10px,#c53030 10px 20px);box-shadow:0 5px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff}
+.back:nth-child(odd){transform:rotate(-4deg)}.back:nth-child(even){transform:rotate(3deg) translateY(4px)}
+/* trick area */
+#trick{position:absolute;top:302px;left:50%;transform:translateX(-50%);display:flex;gap:34px;z-index:24;align-items:flex-start}
+.slot{width:118px;height:168px;border:3px dashed rgba(255,255,255,.75);border-radius:16px;background:rgba(15,45,80,.28);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;text-align:center}
+#msg{position:absolute;bottom:196px;left:50%;transform:translateX(-50%);z-index:28;background:rgba(15,45,80,.9);color:#fff;border:2px solid #fbd34d;border-radius:99px;padding:9px 26px;font-size:20px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+/* cards */
+.card{position:relative;width:118px;height:168px;border-radius:16px;background:linear-gradient(#fff,#fffaf0);border:3px solid #2d3748;box-shadow:0 10px 22px rgba(0,0,0,.35);padding:8px;user-select:none}
+.card .val{font-size:46px;font-weight:900;line-height:.95}
+.card .suit{font-size:40px;line-height:1.05}
+.card .sname{font-size:15px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.card .cost{position:absolute;bottom:8px;left:6px;right:6px;background:#ebf8ff;border:2px solid #90cdf4;border-radius:99px;font-size:13px;white-space:nowrap;font-weight:900;text-align:center;padding:2px}
+.card .key{position:absolute;top:6px;right:8px;background:#2d3748;color:#fff;border-radius:7px;font-size:13px;font-weight:900;padding:1px 7px}
+.card.sun{color:#b7791f}.card.rain{color:#2b6cb0}.card.bird{color:#276749}.card.bell{color:#6b46c1}
+.card.special{background:linear-gradient(#fff5eb,#feebc8);color:#9c4221;border-color:#9c4221}
+.card .desc{font-size:12.5px;font-weight:700;color:#744210;line-height:1.25;margin-top:2px}
+#hand{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:32}
+#hand .card{cursor:pointer;transition:transform .16s,box-shadow .16s}
+#hand .card:hover{transform:translateY(-16px) rotate(-1deg)}
+#hand .card.sel{transform:translateY(-26px);outline:5px solid #fbd34d}
+#hand .card.illegal{opacity:.45;filter:grayscale(.7);cursor:not-allowed}
+#hand .card.illegal:hover{transform:none}
+.played{animation:slidein .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes slidein{from{transform:translateY(90px) scale(.7) rotate(8deg);opacity:0}to{transform:none;opacity:1}}
+#controls{position:absolute;left:20px;bottom:16px;z-index:33;display:flex;flex-direction:column;gap:8px}
+button{font:inherit;font-weight:900;border:3px solid #744210;background:linear-gradient(#fbd34d,#dd6b20);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);border-radius:99px;padding:10px 24px;font-size:18px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+button:hover{filter:brightness(1.1)}
+button.ghost{background:rgba(15,45,80,.88);border-color:rgba(255,255,255,.7);font-size:15px;padding:7px 18px}
+/* overlays */
+.overlay{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(18,52,102,.62),rgba(18,52,102,.42) 55%,rgba(18,52,102,.66));color:#fff}
+.overlay h1{font-size:104px;letter-spacing:.01em;line-height:.95;text-shadow:0 6px 0 #9c4221,0 14px 34px rgba(0,0,0,.5)}
+.overlay h2{font-size:40px;text-shadow:0 4px 14px rgba(0,0,0,.6);margin:10px 0 22px}
+.overlay p{font-size:21px;font-weight:700;max-width:760px;text-shadow:0 2px 8px rgba(0,0,0,.65);line-height:1.45}
+.overlay .row{display:flex;gap:16px;margin-top:26px}
+.overlay button{font-size:26px;padding:14px 44px}
+.hidden{display:none!important}
+#howto{background:rgba(13,38,70,.93);z-index:60}
+#howto .panel{max-width:820px;text-align:left;font-size:20px;line-height:1.55;font-weight:600}
+#howto h2{text-align:center}
+#howto li{margin:8px 0 8px 26px}
+.bigkite{font-size:90px;animation:bob 2.6s ease-in-out infinite alternate}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="bunting" id="bunting"></div>
+  <svg id="strings" width="100%" height="100%"><line id="strYou" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/><line id="strSari" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/></svg>
+  <div class="kite" id="kiteYou"><div class="diamond"></div><div class="face">🪁</div><div class="tail"></div></div>
+  <div class="kite" id="kiteSari"><div class="diamond"></div><div class="face">🪁</div><div class="tail"></div></div>
+  <div class="hills"></div><div class="crowd"></div>
+
+  <div id="hud">
+    <div class="chip"><small>🪁 YOU · ALTITUDE</small><span id="scoreYou">0</span> / 100</div>
+    <div class="chip" id="trumpChip"><small>TRUMP SUIT</small><span id="trumpNow">☀ SUN</span></div>
+    <div class="chip"><small>👵 NENEK SARI</small><span id="scoreSari">0</span> / 100</div>
+    <div class="chip" id="tensionWrap"><small>STRING TENSION</small><div id="tensionBar"><div id="tensionFill"></div></div></div>
+    <div class="chip"><small>ROUND</small><span id="roundNow">1</span></div>
+  </div>
+
+  <div id="track"><h3>ALTITUDE</h3><div class="goal">🏆100</div><div class="rail"></div>
+    <div class="marker" id="markSari"><b>🪁</b>SARI <span id="markSariN">0</span></div>
+    <div class="marker" id="markYou"><b>🪁</b>YOU <span id="markYouN">0</span></div>
+  </div>
+
+  <div id="oppHand" aria-label="Nenek Sari's hand"></div>
+
+  <div class="person" id="sariBox">
+    <svg id="sariFace" viewBox="0 0 120 120"><circle cx="60" cy="26" r="17" fill="#cbd5e0"/><circle cx="60" cy="68" r="42" fill="#fbd9b0"/><path d="M18 66a42 42 0 0 1 84 0l-8-4a34 30 0 0 0-68 0z" fill="#e2e8f0"/><circle cx="44" cy="68" r="13" fill="none" stroke="#553c9a" stroke-width="4"/><circle cx="76" cy="68" r="13" fill="none" stroke="#553c9a" stroke-width="4"/><line x1="57" y1="68" x2="63" y2="68" stroke="#553c9a" stroke-width="4"/><circle cx="44" cy="68" r="3.5" fill="#1a202c"/><circle cx="76" cy="68" r="3.5" fill="#1a202c"/><circle cx="34" cy="86" r="7" fill="#fbb6ce" opacity=".8"/><circle cx="86" cy="86" r="7" fill="#fbb6ce" opacity=".8"/><path id="sariMouth" d="M46 92q14 10 28 0" fill="none" stroke="#9b2c2c" stroke-width="4" stroke-linecap="round"/></svg>
+    <div class="name">👵 Nenek Sari</div>
+  </div>
+  <div class="person" id="youBox">
+    <svg id="youFace" viewBox="0 0 120 120"><circle cx="60" cy="66" r="42" fill="#f6c48f"/><path d="M18 62a42 42 0 0 1 84 0l-6-16a38 30 0 0 0-72 0z" fill="#2d3748"/><circle cx="45" cy="68" r="4" fill="#1a202c"/><circle cx="75" cy="68" r="4" fill="#1a202c"/><path d="M46 90q14 12 28 0" fill="none" stroke="#9c4221" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="84" r="6" fill="#fbb6ce" opacity=".8"/><circle cx="86" cy="84" r="6" fill="#fbb6ce" opacity=".8"/></svg>
+    <div class="name">🧒 You</div>
+  </div>
+
+  <div id="trick"><div class="slot" id="slotYou">Your card</div><div class="slot" id="slotSari">Sari's card</div></div>
+  <div id="msg">Welcome to the festival!</div>
+  <div id="hand" aria-label="Your hand"></div>
+  <div id="controls">
+    <button class="ghost" id="soundBtn">🔊 Sound on</button>
+    <button class="ghost" id="restartBtn">↻ Restart (R)</button>
+  </div>
+
+  <div class="overlay" id="title">
+    <div class="bigkite">🪁&nbsp;&nbsp;🪁</div>
+    <h1>KITE FESTIVAL</h1>
+    <h2>Grandma's Sky Duel</h2>
+    <p>Out-fly Nenek Sari, the undefeated kite champion of the village festival!
+       Win tricks, ride the Gust, snip her string — first kite to altitude <b>100</b> takes the trophy. 🏆</p>
+    <div class="row"><button id="playBtn">▶ Play</button><button id="howBtn">? How to play</button></div>
+    <p style="margin-top:18px;font-size:16px">Mouse: click a card &nbsp;·&nbsp; Keys 1–7 select, Enter plays, R restarts</p>
+  </div>
+
+  <div class="overlay hidden" id="howto">
+    <div class="panel">
+      <h2>🪁 How to play</h2>
+      <ul>
+        <li>You and Nenek Sari each hold <b>7 cards</b> in four suits: ☀ Sun, 🌧 Rain, 🐦 Bird, 🔔 Bell, values 1–10.</li>
+        <li>The leader plays a card; the other <b>must follow suit</b> if they can. Highest card of the led suit wins the trick — unless a <b>trump</b> card is played: trump beats everything.</li>
+        <li>The trump suit is shown big at the top and changes every round.</li>
+        <li>Winning a trick lifts your kite: altitude = your score. First to <b>100</b> wins the festival!</li>
+        <li>Every card costs <b>wind</b> (💨 on the card) from your string tension. Win tricks to reel tension back.</li>
+        <li>Specials: 🌬 <b>Gust</b> changes the trump suit mid-trick · ✂ <b>Scissors Snip</b> cuts the rival's string (−6 altitude) · 💨 <b>Tailwind</b> surges past the led suit for +2 bonus.</li>
+        <li>When both hands are empty, a fresh round is dealt with a new trump.</li>
+      </ul>
+      <div class="row" style="justify-content:center"><button id="howBack">← Back</button></div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="end">
+    <div class="bigkite" id="endEmoji">🏆</div>
+    <h1 id="endTitle" style="font-size:84px">YOU WIN!</h1>
+    <h2 id="endSub">Your kite touched the clouds first.</h2>
+    <p id="endScore"></p>
+    <div class="row"><button id="againBtn">↻ Play again (R)</button></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const SUITS=[
+ {id:"sun",name:"Sun",icon:"☀️",color:"#b7791f"},
+ {id:"rain",name:"Rain",icon:"🌧️",color:"#2b6cb0"},
+ {id:"bird",name:"Bird",icon:"🐦",color:"#276749"},
+ {id:"bell",name:"Bell",icon:"🔔",color:"#6b46c1"}];
+const SPECIALS={
+ gust:{id:"gust",name:"GUST",icon:"🌬️",val:"G",cost:2,desc:"Trump changes NOW!"},
+ snip:{id:"snip",name:"SNIP!",icon:"✂️",val:"✂",cost:3,desc:"Cut rival string: −6 altitude"},
+ tail:{id:"tail",name:"TAILWIND",icon:"💨",val:"+2",cost:1,desc:"Surges past led suit, +2 bonus"}};
+let rng=Math.random;
+function seedRng(s){let a=s>>>0;rng=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(rng()*a.length)];
+let G=null,selected=0,soundOn=true,shotMode=false,audio=null;
+
+function beep(f,d,type){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+ const o=audio.createOscillator(),g=audio.createGain();o.type=type||"sine";o.frequency.value=f;
+ g.gain.setValueAtTime(.12,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+(d||.18));
+ o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+(d||.18));}catch(e){}}
+function jingle(win){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(win?f:1046-f/2,.25,"triangle"),i*130))}
+
+function buildDeck(){const d=[];
+ for(const s of SUITS)for(let v=1;v<=10;v++)d.push({suit:s.id,val:v,cost:Math.ceil(v/3)});
+ d.push({...SPECIALS.gust,special:"gust"},{...SPECIALS.gust,special:"gust"},
+        {...SPECIALS.snip,special:"snip"},{...SPECIALS.snip,special:"snip"},
+        {...SPECIALS.tail,special:"tail"},{...SPECIALS.tail,special:"tail"});
+ for(let i=d.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+ return d}
+const suitOf=id=>SUITS.find(s=>s.id===id);
+function cardLabel(c){return c.special?SPECIALS[c.special].icon+" "+SPECIALS[c.special].name:c.val+" "+suitOf(c.suit).icon+" "+suitOf(c.suit).name}
+
+function newGame(){
+ G={you:0,sari:0,round:0,tension:7,hand:[],opp:[],trump:"sun",leader:"you",trick:{},turn:"you",busy:false,over:false,lastLog:""};
+ dealRound(true);
+ $("title").classList.add("hidden");$("end").classList.add("hidden");
+}
+function dealRound(first){
+ G.round++;const d=buildDeck();
+ G.hand=d.slice(0,7);G.opp=d.slice(7,14);
+ G.trump=SUITS[(G.round-1+Math.floor(rng()*2))%4].id;
+ G.leader=G.round%2?"you":"sari";G.turn=G.leader;G.trick={};
+ sortHand();
+ msg(first?`Round 1 — trump is ${suitOf(G.trump).icon} ${suitOf(G.trump).name}. ${G.leader==="you"?"You lead!":"Sari leads…"}`:
+     `Round ${G.round} — new trump: ${suitOf(G.trump).icon} ${suitOf(G.trump).name}!`);
+ render();
+ if(G.turn==="sari"&&!shotMode)setTimeout(aiPlay,900);
+}
+function sortHand(){const ord={sun:0,rain:1,bird:2,bell:3};
+ G.hand.sort((a,b)=>((a.special?9:ord[a.suit])-(b.special?9:ord[b.suit]))||((b.val||0)-(a.val||0)))}
+function msg(t){G.lastLog=t;$("msg").textContent=t}
+
+function legalCards(hand,led){
+ if(!led)return hand.slice();
+ const follow=hand.filter(c=>!c.special&&c.suit===led.suit);
+ if(follow.length)return follow.concat(hand.filter(c=>c.special));
+ return hand.slice();
+}
+function isLegal(c){
+ if(!G||G.over||G.busy||G.turn!=="you")return false;
+ const led=G.trick.sari&&G.leader==="sari"?G.trick.sari:null;
+ return legalCards(G.hand,led).includes(c);
+}
+function strength(c,ledSuit){
+ if(c.special==="gust")return 105;
+ if(c.special==="tail")return 60;
+ if(c.special==="snip")return 0;
+ if(c.suit===G.trump)return 100+c.val;
+ if(c.suit===ledSuit)return c.val;
+ return 0;
+}
+
+function playCard(who,card){
+ const hand=who==="you"?G.hand:G.opp;
+ hand.splice(hand.indexOf(card),1);
+ G.trick[who]=card;
+ if(who==="you"){G.tension=Math.max(0,G.tension-card.cost);beep(440+card.cost*60,.12,"triangle")}
+ if(card.special==="gust"){
+   const others=SUITS.filter(s=>s.id!==G.trump);G.trump=pick(others).id;
+   msg(`🌬 GUST! Trump is now ${suitOf(G.trump).icon} ${suitOf(G.trump).name}!`);beep(880,.3,"sawtooth");
+ }
+ if(card.special==="snip"){
+   if(who==="you"){G.sari=Math.max(0,G.sari-6);G.you+=2}else{G.you=Math.max(0,G.you-6);G.sari+=2}
+   msg(`✂ SNIP! ${who==="you"?"You cut Sari's string (−6)!":"Sari snips YOUR string (−6)!"}`);beep(1200,.15,"square");
+ }
+ render(true);
+ if(G.trick.you&&G.trick.sari){G.busy=true;setTimeout(resolveTrick,shotMode?0:1050)}
+ else{
+   G.turn=who==="you"?"sari":"you";render();
+   if(G.turn==="sari"&&!shotMode)setTimeout(aiPlay,850);
+ }
+}
+function resolveTrick(){
+ const led=G.trick[G.leader];
+ const ledSuit=led.special?G.trump:led.suit;
+ const sy=strength(G.trick.you,ledSuit),ss=strength(G.trick.sari,ledSuit);
+ const winner=sy>=ss?"you":"sari";
+ const num=c=>typeof c.val==="number"?c.val:4;
+ const total=num(G.trick.you)+num(G.trick.sari);
+ let gain=4+Math.floor(total/5);
+ if(G.trick[winner].special==="tail")gain+=2;
+ if(winner==="you"){G.you+=gain;G.tension=Math.min(10,G.tension+3);beep(784,.2,"triangle")}
+ else{G.sari+=gain;beep(330,.2,"triangle")}
+ msg(`${winner==="you"?"🪁 Your kite climbs":"👵 Sari's kite climbs"} +${gain}  (${cardLabel(G.trick.you)} vs ${cardLabel(G.trick.sari)})`);
+ G.leader=winner;G.turn=winner;G.trick={};G.busy=false;
+ render();
+ if(G.you>=100||G.sari>=100)return endGame(G.you>=100);
+ if(G.hand.length===0&&G.opp.length===0){setTimeout(()=>dealRound(false),shotMode?0:1200);return}
+ if(G.turn==="sari"&&!shotMode)setTimeout(aiPlay,900);
+}
+function aiPlay(){
+ if(!G||G.over||G.turn!=="sari"||G.busy)return;
+ const led=G.trick.you&&G.leader==="you"?G.trick.you:null;
+ const legal=legalCards(G.opp,led);
+ let choice;
+ const snip=legal.find(c=>c.special==="snip");
+ if(snip&&G.you>=55&&G.you>G.sari&&rng()<.8)choice=snip;
+ else if(led){
+   const ledSuit=led.special?G.trump:led.suit,need=strength(led,ledSuit);
+   const winners=legal.filter(c=>strength(c,ledSuit)>need&&!c.special)
+                      .sort((a,b)=>strength(a,ledSuit)-strength(b,ledSuit));
+   const cheap=legal.filter(c=>!c.special).sort((a,b)=>a.val-b.val);
+   if(winners.length&&(need>=6||rng()<.75))choice=winners[0];
+   else choice=cheap[0]||legal[0];
+ }else{
+   const plain=legal.filter(c=>!c.special).sort((a,b)=>b.val-a.val);
+   const gust=legal.find(c=>c.special==="gust");
+   if(gust&&plain.filter(c=>c.suit===G.trump).length===0&&rng()<.6)choice=gust;
+   else choice=plain[Math.min(plain.length-1,Math.floor(rng()*3))]||legal[0];
+ }
+ playCard("sari",choice);
+}
+function endGame(won){
+ G.over=true;jingle(won);
+ $("endEmoji").textContent=won?"🏆🪁":"👵🪁";
+ $("endTitle").textContent=won?"YOU WIN!":"SARI WINS!";
+ $("endSub").textContent=won?"Your kite touched the clouds first — festival champion!"
+   :"Nenek Sari keeps her crown… this time. Shuffle up and fly again!";
+ $("endScore").textContent=`Final altitude — You ${G.you} · Nenek Sari ${G.sari} · ${G.round} round${G.round>1?"s":""}`;
+ $("end").classList.remove("hidden");render();
+}
+
+/* rendering */
+function cardHTML(c,key){
+ if(c.special){const s=SPECIALS[c.special];
+  return `<div class="val">${s.val}</div><div class="suit">${s.icon}</div><div class="sname">${s.name}</div><div class="desc">${s.desc}</div><div class="cost">💨 wind cost ${c.cost}</div>${key?`<div class="key">${key}</div>`:""}`}
+ const s=suitOf(c.suit);
+ return `<div class="val">${c.val}</div><div class="suit">${s.icon}</div><div class="sname">${s.name}</div><div class="cost">💨 wind cost ${c.cost}</div>${key?`<div class="key">${key}</div>`:""}`;
+}
+function render(played){
+ if(!G)return;
+ $("scoreYou").textContent=G.you;$("scoreSari").textContent=G.sari;
+ $("roundNow").textContent=G.round;
+ const t=suitOf(G.trump);$("trumpNow").textContent=t.icon+" "+t.name.toUpperCase();
+ $("trumpChip").style.background=t.color;
+ $("tensionFill").style.width=(G.tension*10)+"%";
+ const h=$("stage").clientHeight;
+ const kiteBottom=alt=>170+Math.min(100,alt)/100*(h-430);
+ $("kiteYou").style.bottom=kiteBottom(G.you)+"px";
+ $("kiteSari").style.bottom=kiteBottom(G.sari)+"px";
+ $("markYou").style.bottom=(30+Math.min(100,G.you)/100*360)+"px";
+ $("markSari").style.bottom=(30+Math.min(100,G.sari)/100*360)+"px";
+ $("markYouN").textContent=G.you;$("markSariN").textContent=G.sari;
+ $("sariMouth").setAttribute("d",G.sari>G.you?"M44 90q16 14 32 0":G.sari<G.you?"M46 98q14-12 28 0":"M46 94h28");
+ /* strings */
+ const st=$("stage").getBoundingClientRect();
+ const line=(el,x1,y1,x2,y2)=>{el.setAttribute("x1",x1);el.setAttribute("y1",y1);el.setAttribute("x2",x2);el.setAttribute("y2",y2)};
+ line($("strYou"),st.width*.17+75,h-kiteBottom(G.you)-10,90,h-190);
+ line($("strSari"),st.width*.83-75,h-kiteBottom(G.sari)-10,st.width-180,240);
+ /* opponent backs */
+ $("oppHand").innerHTML=G.opp.map(()=>`<div class="back">🪁</div>`).join("");
+ /* trick slots */
+ for(const who of["you","sari"]){
+   const slot=$(who==="you"?"slotYou":"slotSari"),c=G.trick[who];
+   if(c){slot.outerHTML=`<div class="card ${c.special?"special":c.suit} ${played?"played":""}" id="${slot.id}">${cardHTML(c)}</div>`}
+   else if(slot.classList.contains("card")){slot.outerHTML=`<div class="slot" id="${slot.id}">${who==="you"?"Your card":"Sari's card"}</div>`}
+ }
+ /* player hand */
+ const hand=$("hand");hand.innerHTML="";
+ G.hand.forEach((c,i)=>{
+   const d=document.createElement("div");
+   d.className=`card ${c.special?"special":c.suit}`+(i===selected?" sel":"")+(isLegal(c)?"":" illegal");
+   d.innerHTML=cardHTML(c,i+1);
+   d.title=isLegal(c)?"Click to play":"You must follow suit!";
+   d.onclick=()=>{if(isLegal(c)){selected=0;playCard("you",c)}else{beep(180,.15,"square");msg("🚫 You must follow suit if you can!")}};
+   hand.appendChild(d);
+ });
+ if(G.tension===0&&G.turn==="you"&&!G.over){G.tension=5;msg("💨 You catch your breath — tension restored to 5.");setTimeout(render,10)}
+}
+
+/* input */
+$("playBtn").onclick=()=>{beep(659,.15,"triangle");newGame()};
+$("howBtn").onclick=()=>$("howto").classList.remove("hidden");
+$("howBack").onclick=()=>$("howto").classList.add("hidden");
+$("againBtn").onclick=()=>newGame();
+$("restartBtn").onclick=()=>newGame();
+$("soundBtn").onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?"🔊 Sound on":"🔇 Sound off"};
+document.addEventListener("keydown",e=>{
+ if(e.key>="1"&&e.key<="7"&&G){selected=Math.min(G.hand.length-1,+e.key-1);render()}
+ else if(e.key==="Enter"){
+   if(!$("title").classList.contains("hidden"))newGame();
+   else if(G&&G.hand[selected]&&isLegal(G.hand[selected])){const c=G.hand[selected];selected=0;playCard("you",c)}
+ }
+ else if(e.key==="r"||e.key==="R")newGame();
+});
+window.addEventListener("resize",()=>render());
+
+/* bunting + kite tails */
+(function(){const cols=["#e53e3e","#dd6b20","#d69e2e","#38a169","#3182ce","#805ad5","#d53f8c"];
+ const b=$("bunting");for(let i=0;i<34;i++){const f=document.createElement("i");
+  f.style.left=(i*3)+"%";f.style.background=cols[i%7];f.style.animationDelay=(i*.09)+"s";b.appendChild(f)}
+ document.querySelectorAll(".kite .tail").forEach(t=>{for(let i=0;i<4;i++){const f=document.createElement("i");
+  f.style.top=(18+i*26)+"px";f.style.background=cols[i%7];t.appendChild(f)}});
+})();
+
+/* autoplay hook (?autoplay=1): plays legal cards until the duel ends — used for local testing */
+if(new URLSearchParams(location.search).get("autoplay")){
+  seedRng(1234);newGame();
+  const iv=setInterval(()=>{document.title="AUTOPLAY you="+G.you+" sari="+G.sari+" hand="+G.hand.length+" opp="+G.opp.length+" turn="+G.turn+" busy="+G.busy;
+    if(!G||G.over){clearInterval(iv);document.title="AUTOPLAY DONE you="+G.you+" sari="+G.sari;return}
+    if(G.turn==="you"&&!G.busy&&G.hand.length){const led=G.trick.sari&&G.leader==="sari"?G.trick.sari:null;
+      playCard("you",legalCards(G.hand,led)[0])}},60);
+}
+/* screenshot / demo hooks: ?shot=title|table|win|loss&seed=N renders real game states */
+(function(){
+ const q=new URLSearchParams(location.search),shot=q.get("shot");
+ if(q.get("autoplay"))return;
+ if(q.get("seed"))seedRng(+q.get("seed"));
+ if(!shot){/* idle backdrop behind title */seedRng(7);G={you:34,sari:27,round:1,tension:7,hand:[],opp:[],trump:"sun",leader:"you",trick:{},turn:"you",busy:true,over:false};
+   const d=buildDeck();G.hand=d.slice(0,7);G.opp=d.slice(7,14);sortHand();render();return}
+ shotMode=true;
+ if(shot==="title"){seedRng(7);G={you:34,sari:27,round:1,tension:7,hand:[],opp:[],trump:"sun",leader:"you",trick:{},turn:"you",busy:true,over:false};
+   const d=buildDeck();G.hand=d.slice(0,7);G.opp=d.slice(7,14);sortHand();render();return}
+ newGame();
+ if(shot==="table"){
+   G.you=46;G.sari=38;G.round=2;G.tension=6;G.trump="rain";G.leader="sari";G.turn="you";
+   const led=G.opp.find(c=>!c.special&&c.suit==="rain")||G.opp[0];
+   G.opp.splice(G.opp.indexOf(led),1);G.trick={sari:led};
+   msg(`Sari leads ${cardLabel(led)} — trump is 🌧 RAIN. Follow suit or trump in!`);
+   render();
+ }else if(shot==="win"){G.you=104;G.sari=71;G.round=3;endGame(true)}
+ else if(shot==="loss"){G.you=63;G.sari=102;G.round=3;endGame(false)}
+})();
+</script>
+</body>
+</html>
